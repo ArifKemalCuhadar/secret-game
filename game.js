@@ -24,8 +24,7 @@ const gameArea = document.getElementById('game-area');
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
 
-// Kalp emojileri ve fotoğraflar
-const heartEmojis = ['💖', '💕', '💗', '💝'];
+// Fotoğraflar
 const photos = ['ayse.png', 'sefa.png'];
 
 // Sepet pozisyonu
@@ -115,18 +114,13 @@ function createHeart() {
     if (!isGameRunning) return;
 
     const heart = document.createElement('div');
-    heart.className = 'heart';
+    heart.className = 'heart photo-heart';
 
-    // %50 ihtimalle fotoğraf, %50 ihtimalle kalp emoji
-    if (Math.random() > 0.5) {
-        const img = document.createElement('img');
-        img.src = photos[Math.floor(Math.random() * photos.length)];
-        img.className = 'falling-photo';
-        heart.appendChild(img);
-        heart.classList.add('photo-heart');
-    } else {
-        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-    }
+    // Sadece fotoğraflar düşecek
+    const img = document.createElement('img');
+    img.src = photos[Math.floor(Math.random() * photos.length)];
+    img.className = 'falling-photo';
+    heart.appendChild(img);
 
     // Rastgele pozisyon
     const x = Math.random() * (window.innerWidth - 80);
