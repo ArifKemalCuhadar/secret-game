@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== BAŞLANGIÇ EKRANI ===== */
+#start-screen {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 50%, #ff8e8e 100%);
+}
+
+.start-content {
+    text-align: center;
+    z-index: 10;
+}
+
+.start-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.start-content p {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 40px;
+}
+
+.btn-glow {
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ff6b6b;
+    background: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-hearts span {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { left: 30%; animation-delay: 1s; }
+.floating-hearts span:nth-child(3) { left: 50%; animation-delay: 2s; }
+.floating-hearts span:nth-child(4) { left: 70%; animation-delay: 3s; }
+.floating-hearts span:nth-child(5) { left: 90%; animation-delay: 4s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ===== OYUN EKRANI ===== */
+#game-screen {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    flex-direction: column;
+}
+
+.game-header {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+.score-display, .time-display {
+    background: rgba(255, 107, 107, 0.9);
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+#game-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#basket {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+    cursor: pointer;
+    transition: left 0.1s ease-out;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+    z-index: 50;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: falling linear;
+    cursor: pointer;
+    filter: drop-shadow(0 3px 6px rgba(255, 107, 107, 0.5));
+    z-index: 10;
+}
+
+@keyframes falling {
+    from { transform: translateY(-50px) rotate(0deg); }
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+.game-instructions {
+    position: absolute;
+    bottom: 100px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+}
+
+/* ===== KAZANMA EKRANI ===== */
+#win-screen {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffb3b3 100%);
+}
+
+.win-content {
+    text-align: center;
+    z-index: 10;
+    animation: fadeInUp 1s ease;
+}
+
+.win-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    color: white;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.win-message {
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 30px;
+}
+
+.heart-beat {
+    font-size: 5rem;
+    animation: heartbeat 1s ease-in-out infinite;
+    margin-bottom: 30px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+.hearts-explosion {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.hearts-explosion span {
+    position: absolute;
+    font-size: 3rem;
+    animation: explode 3s ease-in-out infinite;
+}
+
+.hearts-explosion span:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.hearts-explosion span:nth-child(2) { top: 20%; left: 80%; animation-delay: 0.3s; }
+.hearts-explosion span:nth-child(3) { top: 60%; left: 15%; animation-delay: 0.6s; }
+.hearts-explosion span:nth-child(4) { top: 70%; left: 85%; animation-delay: 0.9s; }
+.hearts-explosion span:nth-child(5) { top: 40%; left: 5%; animation-delay: 1.2s; }
+.hearts-explosion span:nth-child(6) { top: 30%; left: 90%; animation-delay: 1.5s; }
+.hearts-explosion span:nth-child(7) { top: 80%; left: 50%; animation-delay: 1.8s; }
+.hearts-explosion span:nth-child(8) { top: 15%; left: 50%; animation-delay: 2.1s; }
+.hearts-explosion span:nth-child(9) { top: 50%; left: 20%; animation-delay: 2.4s; }
+.hearts-explosion span:nth-child(10) { top: 50%; left: 75%; animation-delay: 2.7s; }
+
+@keyframes explode {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== KAYBETME EKRANI ===== */
+#lose-screen {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.lose-content {
+    text-align: center;
+}
+
+.lose-content h2 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.lose-content p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 30px;
+}
+
+/* ===== YAKALANAN KALP ANİMASYONU ===== */
+.caught {
+    animation: caught 0.3s ease forwards;
+}
+
+@keyframes caught {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .start-content h1 {
+        font-size: 2.5rem;
+        padding: 0 20px;
+    }
+
+    .start-content p {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+
+    .win-title {
+        font-size: 3rem;
+    }
+
+    .win-message {
+        font-size: 1.2rem;
+        padding: 0 20px;
+    }
+
+    #basket {
+        font-size: 3.5rem;
+        bottom: 50px;
+    }
+
+    .heart {
+        font-size: 2.2rem;
+    }
+
+    .score-display, .time-display {
+        padding: 10px 18px;
+        font-size: 1rem;
+    }
+
+    .game-header {
+        top: 15px;
+        padding: 0 10px;
+    }
+
+    .game-instructions {
+        display: none;
+    }
+
+    .btn-glow {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+    }
+
+    .heart-beat {
+        font-size: 4rem;
+    }
+
+    .lose-content h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Küçük telefonlar için */
+@media (max-width: 380px) {
+    .start-content h1 {
+        font-size: 2rem;
+    }
+
+    .win-title {
+        font-size: 2.5rem;
+    }
+
+    #basket {
+        font-size: 3rem;
+    }
+}
+
+/* Mobil touch desteği */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        touch-action: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    #game-area {
+        touch-action: none;
+    }
+
+    .btn-glow:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Safe area desteği (notch'lu telefonlar) */
+@supports (padding: env(safe-area-inset-bottom)) {
+    #basket {
+        bottom: calc(50px + env(safe-area-inset-bottom));
+    }
+
+    .game-header {
+        top: calc(15px + env(safe-area-inset-top));
+    }
+}

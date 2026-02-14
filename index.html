@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff6b6b">
+    <title>Sana Ozel Bir Oyun</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Başlangıç Ekranı -->
+    <div id="start-screen" class="screen">
+        <div class="start-content">
+            <h1>Kalp Avcisi</h1>
+            <p>Dusen kalpleri yakala ve surprizi ac!</p>
+            <button id="start-btn" class="btn-glow">Oyuna Basla</button>
+        </div>
+        <div class="floating-hearts">
+            <span>💕</span>
+            <span>💗</span>
+            <span>💖</span>
+            <span>💝</span>
+            <span>💕</span>
+        </div>
+    </div>
+
+    <!-- Oyun Ekranı -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <div class="score-display">
+                <span>💖</span>
+                <span id="score">0</span> / <span id="target">20</span>
+            </div>
+            <div class="time-display">
+                <span>⏱️</span>
+                <span id="timer">30</span>s
+            </div>
+        </div>
+        <div id="game-area">
+            <div id="basket">🧺</div>
+        </div>
+        <div class="game-instructions">
+            ← → tuslari veya mouse ile sepeti hareket ettir
+        </div>
+    </div>
+
+    <!-- Kazanma Ekranı -->
+    <div id="win-screen" class="screen hidden">
+        <div class="win-content">
+            <div class="hearts-explosion">
+                <span>💖</span><span>💕</span><span>💗</span><span>💝</span><span>💖</span>
+                <span>💕</span><span>💗</span><span>💝</span><span>💖</span><span>💕</span>
+            </div>
+            <h1 class="win-title">Iyi ki Ayse</h1>
+            <p class="win-message">Seninle gecirdigim her an cok degerli... 💕</p>
+            <div class="heart-beat">💖</div>
+            <button id="replay-btn" class="btn-glow">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <!-- Kaybetme Ekranı -->
+    <div id="lose-screen" class="screen hidden">
+        <div class="lose-content">
+            <h2>💔 Sure Doldu!</h2>
+            <p>Ama endiselenmene gerek yok, tekrar deneyebilirsin!</p>
+            <button id="retry-btn" class="btn-glow">Tekrar Dene</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
