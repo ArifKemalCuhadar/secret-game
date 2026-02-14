@@ -24,8 +24,9 @@ const gameArea = document.getElementById('game-area');
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('timer');
 
-// Kalp emojileri
-const heartEmojis = ['💖', '💕', '💗', '💝', '💘', '💓', '💞', '❤️'];
+// Kalp emojileri ve fotoğraflar
+const heartEmojis = ['💖', '💕', '💗', '💝'];
+const photos = ['ayse.png', 'sefa.png'];
 
 // Sepet pozisyonu
 let basketX = window.innerWidth / 2;
@@ -115,15 +116,25 @@ function createHeart() {
 
     const heart = document.createElement('div');
     heart.className = 'heart';
-    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+    // %50 ihtimalle fotoğraf, %50 ihtimalle kalp emoji
+    if (Math.random() > 0.5) {
+        const img = document.createElement('img');
+        img.src = photos[Math.floor(Math.random() * photos.length)];
+        img.className = 'falling-photo';
+        heart.appendChild(img);
+        heart.classList.add('photo-heart');
+    } else {
+        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    }
 
     // Rastgele pozisyon
-    const x = Math.random() * (window.innerWidth - 50);
+    const x = Math.random() * (window.innerWidth - 80);
     heart.style.left = x + 'px';
-    heart.style.top = '-50px';
+    heart.style.top = '-80px';
 
-    // Rastgele düşme hızı (2-4 saniye)
-    const duration = 2 + Math.random() * 2;
+    // Rastgele düşme hızı (2.5-4 saniye)
+    const duration = 2.5 + Math.random() * 1.5;
     heart.style.animationDuration = duration + 's';
 
     gameArea.appendChild(heart);

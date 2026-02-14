@@ -163,6 +163,19 @@ body {
     z-index: 10;
 }
 
+.photo-heart {
+    font-size: 0;
+}
+
+.falling-photo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff6b6b;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.6);
+}
+
 @keyframes falling {
     from { transform: translateY(-50px) rotate(0deg); }
     to { transform: translateY(100vh) rotate(360deg); }
